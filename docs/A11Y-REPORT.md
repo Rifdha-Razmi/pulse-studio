@@ -119,4 +119,7 @@ Also heard on the way: landmarks (banner, navigation, main, Deck A region, Mixer
 
 ## Automated checks
 
-Run axe DevTools on the full app (empty, loaded, dialog open) in all three themes and save `evidence/w4-axe.json`. Target: 0 critical/serious issues.
+- **axe DevTools** (axe-core 4.13, WCAG 2.1 AA) with both decks loaded: **0 issues** — 0 critical, 0 serious, 0 moderate, 0 minor. Evidence: `evidence/w4-axe.png` (the free version has no JSON export).
+- **Lighthouse Accessibility: 100** (desktop, Incognito) — `evidence/w4-lighthouse.html`.
+- **Themes:** dark, light and high-contrast with both decks playing — `evidence/w4-theme-dark.png`, `evidence/w4-theme-light.png`, `evidence/w4-theme-contrast.png`. Token contrast for each theme is in the table above.
+- **Error messages** are shown inline on the affected deck and announced assertively — `evidence/w3-errors/`.

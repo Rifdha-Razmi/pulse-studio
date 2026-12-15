@@ -6,13 +6,13 @@
 - Token layer in oklch with dark, light and high-contrast themes inside `@layer reset, tokens, base, layout, components, utilities, overrides`.
 - Proxy store with `dispatch`, path subscriptions, microtask-batched notifications, undo/redo with inverse patches (cap 100) and drag transactions.
 - `<eq-knob>` and `<x-fader>` with `role="slider"`, arrow / Shift+arrow / Home / End, double-click or Enter to reset, ElementInternals.
-- Tag: v0.1
+- PR #1 `feat(FR-10)`, tag v0.1
 
 ## Exit criteria status
 - [x] Undo/redo works on knob changes — evidence: `tests/store.test.js`, `tests/history.test.js`
 - [x] Shell is keyboard-navigable in every theme
 - [ ] RFC approved by mentor — open questions listed in `docs/RFC.md`
-- [ ] Shell passes axe with 0 serious issues — run axe DevTools and save `evidence/w4-axe.json`
+- [x] Shell passes axe with 0 serious issues — evidence: `evidence/w4-axe.png` (0 issues)
 
 ## Numbers
 INP p75: — | CLS: — | FPS avg: — | JS gz: — (no audio yet)
