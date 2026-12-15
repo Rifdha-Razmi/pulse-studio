@@ -21,6 +21,13 @@ Captured on the developer's laptop: Chrome 158.0.8127.108, Windows 11, Intel Iri
 | `w3-errors/broken-file.png` | Corrupted file: error on Deck B only, Deck A unaffected | §2.5 errors |
 | `w3-ai-on.png` | Prompt "Smoothly transition to a lo-fi rainy night EQ at 90 BPM" answered by Chrome's on-device AI (Gemini Nano): 5 actions, 80 % sure. On this laptop's Intel Iris Xe the model took 52 s, so this capture was taken with the timeout temporarily raised to 90 s; the shipped app uses 20 s and then answers in basic mode | §H AI + fallback |
 | `w3-ai-off.png` | The same prompt answered by the rule-based basic mode in 18 ms: crossfade to B, Deck B bass and treble, 90 BPM | §H AI + fallback |
+| `w3-errors/file-too-large.png` | A 201 MB file is rejected before decoding with the size in words; Deck A keeps playing | §2.5 file too large |
+| `w3-errors/empty-file.png` | A zero-byte .wav shows the inline "We couldn't read this file…" error on Deck B only | §2.5 corrupted file |
+| `w3-errors/renamed-text-file.png` | A text file renamed to .mp3 shows the same inline error; Deck A unaffected | §2.5 corrupted file |
+| `w3-errors/ambiguous-prompt.png` | "Make it better" → suggestion chips (Warmer, Brighter, Slower, More bass) instead of a guess | §2.5 ambiguous prompt |
+| `w3-errors/ai-unsupported-basic-mode.png` | No LanguageModel in the browser → "Smart prompts: basic mode" badge; the reference prompt still gets a full plan | §2.5 AI not supported |
+| `w3-errors/no-speech-support.png` | No on-device speech recognition → mic disabled with the reason shown under the prompt; text prompts keep working | §2.5 no speech support |
+| `w4-theme-dark.png`, `w4-theme-light.png`, `w4-theme-contrast.png` | The three themes with both decks playing | LO-8, FR-17 |
 | `w3-ai-fallback.png` | On-device AI available but slower than 20 s on this GPU → basic mode answered, with a visible note | FR-08/09, ADR-004 |
 | `w4-console-clean.png` | Incognito console: no errors | Quality |
 | `w4-gpu-status.png` | chrome://gpu: Canvas, Compositing, Rasterization hardware accelerated | Perf context |
@@ -29,3 +36,5 @@ Captured on the developer's laptop: Chrome 158.0.8127.108, Windows 11, Intel Iri
 | `w4-e2e-tests.txt` | `npm run test:e2e` output (headless Chromium) | Tests |
 
 **Names that differ from the PRD list:** `w4-trace.json` is stored compressed as `w4-trace.json.gz` (186 MB uncompressed, over GitHub's 100 MB file limit); `w4-tests.txt` is split into `w4-unit-tests.txt` and `w4-e2e-tests.txt`; axe DevTools (free version) has no JSON export, so `w4-axe.json` is the screenshot `w4-axe.png`.
+
+The `w3-errors/*` screenshots (except `broken-file.png`) and the three theme screenshots were captured with Chromium 158.0.8127.88 (Playwright, 1600 × 900) against the v1.0 build, so the unhappy paths could be triggered on purpose (a 201 MB file, a browser without the Prompt API or on-device speech). Offline on a first visit shows the browser's own offline page, which the PRD accepts.
