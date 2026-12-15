@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; media-src 'self' blob:; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Pulse Studio — a local-first two-deck mixer you shape by describing the vibe. Your audio never leaves your device.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0e120f">
+  <title>Pulse Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="modulepreload" href="js/main.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mixer">Skip to mixer</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="15" class="logo-ring"/>
+        <path d="M5 16h4l2.5-6 4 13 3.5-10 2 3h6" class="logo-wave"/>
+      </svg>
+      <h1>Pulse Studio</h1>
+    </div>
+
+    <nav class="nav" aria-label="Presets, sessions and history">
+      <button class="tb-btn" type="button" id="undo-btn" aria-label="Undo" disabled title="Undo (Ctrl+Z)">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>
+        <span>Undo</span>
+      </button>
+      <button class="tb-btn" type="button" id="redo-btn" aria-label="Redo" disabled title="Redo (Ctrl+Shift+Z)">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>
+        <span>Redo</span>
+      </button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <button class="tb-btn" type="button" id="presets-btn" aria-label="Presets" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg>
+        <span>Presets</span>
+      </button>
+      <button class="tb-btn" type="button" id="sessions-btn" aria-label="Sessions" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <span>Sessions</span>
+      </button>
+      <button class="tb-btn" type="button" id="settings-btn" aria-label="Settings" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="topbar-end">
+      <div class="storage" title="Space used by Pulse Studio on this device">
+        <span class="storage-label" id="storage-label">Storage</span>
+        <meter id="storage-meter" min="0" max="1" low="0.7" high="0.9" optimum="0" value="0" aria-labelledby="storage-label storage-text"></meter>
+        <span class="storage-text" id="storage-text">—</span>
+      </div>
+      <label class="theme-pick">
+        <span class="visually-hidden">Theme</span>
+        <select id="theme-select">
+          <option value="system">System theme</option>
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="contrast">High contrast</option>
+        </select>
+      </label>
+      <button class="tb-btn round" type="button" id="help-btn" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <main id="mixer" class="mixer" tabindex="-1">
+      <section class="deck-slot deck-a" aria-labelledby="deck-a-title">
+        <h2 id="deck-a-title" class="visually-hidden">Deck A</h2>
+        <deck-panel deck="A"></deck-panel>
+      </section>
+
+      <section class="mixer-slot" aria-labelledby="mixer-title">
+        <h2 id="mixer-title" class="visually-hidden">Mixer</h2>
+        <mixer-strip></mixer-strip>
+      </section>
+
+      <section class="deck-slot deck-b" aria-labelledby="deck-b-title">
+        <h2 id="deck-b-title" class="visually-hidden">Deck B</h2>
+        <deck-panel deck="B"></deck-panel>
+      </section>
+
+      <section class="visualiser panel" aria-labelledby="vis-title">
+        <div class="panel-head">
+          <h2 id="vis-title">Spectrum</h2>
+          <span class="panel-note">Master output · 64 bands</span>
+        </div>
+        <spectrum-view></spectrum-view>
+      </section>
+    </main>
+
+    <aside class="vibe panel" aria-labelledby="vibe-title">
+      <div class="panel-head">
+        <h2 id="vibe-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+          Vibe prompt
+        </h2>
+        <span class="panel-note">Ctrl+K</span>
+      </div>
+      <div class="vibe-body">
+        <vibe-prompt></vibe-prompt>
+        <plan-preview></plan-preview>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <div class="status-item" id="ai-badge-wrap">
+      <span class="ai-badge" id="ai-badge" data-mode="basic">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="ai-badge-text">Smart prompts: basic mode</span>
+        <button type="button" class="ai-dismiss" id="ai-dismiss" aria-label="Dismiss smart prompts notice">×</button>
+      </span>
+    </div>
+    <div class="status-item" id="save-state" data-state="idle">Not saved yet</div>
+    <div class="status-item levels" id="levels-text">Master peak −∞ dBFS</div>
+    <div class="status-item undo-info" id="history-text">History: 0 steps</div>
+    <div class="visually-hidden" role="status" aria-live="polite" id="live-polite"></div>
+    <div class="visually-hidden" role="alert" aria-live="assertive" id="live-assertive"></div>
+  </footer>
+
+  <preset-dialog></preset-dialog>
+
+  <dialog id="sessions-dialog" class="dlg" aria-labelledby="sessions-title">
+    <div class="dlg-inner">
+      <header class="dlg-head">
+        <h2 id="sessions-title">Session history</h2>
+        <button type="button" class="tb-btn round" data-close aria-label="Close session history">×</button>
+      </header>
+      <p class="dlg-note" id="sessions-note">Your last 20 sessions, saved on this device. Open one to restore both decks and the mix.</p>
+      <p class="dlg-warn" id="sessions-quota" hidden></p>
+      <div class="dlg-row">
+        <button type="button" class="btn-primary" id="new-session-btn">Start a new session</button>
+      </div>
+      <ol class="timeline" id="sessions-list"></ol>
+    </div>
+  </dialog>
+
+  <dialog id="shortcuts-dialog" class="dlg" aria-labelledby="shortcuts-title">
+    <div class="dlg-inner">
+      <header class="dlg-head">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+        <button type="button" class="tb-btn round" data-close aria-label="Close keyboard shortcuts">×</button>
+      </header>
+      <dl class="keys">
+        <div><dt><kbd>Space</kbd></dt><dd>Play / pause the focused deck</dd></div>
+        <div><dt><kbd>Q</kbd> / <kbd>W</kbd></dt><dd>Cue Deck A / Deck B</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Adjust the focused knob or slider by 1 (seek 1 s on a waveform)</dd></div>
+        <div><dt><kbd>Shift</kbd> + arrows</dt><dd>Adjust by 10 (seek 10 s)</dd></div>
+        <div><dt><kbd>Home</kbd> / <kbd>End</kbd></dt><dd>Minimum / maximum</dd></div>
+        <div><dt><kbd>Enter</kbd> or double-click</dt><dd>Reset a knob to 0 dB, centre the crossfader</dd></div>
+        <div><dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd></div>
+        <div><dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></dt><dd>Redo</dd></div>
+        <div><dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd></dt><dd>Focus the vibe prompt</dd></div>
+        <div><dt><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>M</kbd></dt><dd>Start / stop voice input</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Open this list</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close a dialog</dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dlg" aria-labelledby="settings-title">
+    <div class="dlg-inner">
+      <header class="dlg-head">
+        <h2 id="settings-title">Settings</h2>
+        <button type="button" class="tb-btn round" data-close aria-label="Close settings">×</button>
+      </header>
+      <section class="set-sec" aria-labelledby="set-ai">
+        <h3 id="set-ai">Smart prompts</h3>
+        <p id="set-ai-status">Checking…</p>
+        <progress id="set-ai-progress" max="1" value="0" hidden aria-label="On-device model download"></progress>
+        <button type="button" class="btn-primary" id="enable-ai-btn" hidden>Enable on-device AI</button>
+      </section>
+      <section class="set-sec" aria-labelledby="set-voice">
+        <h3 id="set-voice">Voice prompts</h3>
+        <p id="set-voice-status">Checking…</p>
+        <button type="button" class="tb-btn" id="install-voice-btn" hidden>Install on-device speech</button>
+      </section>
+      <section class="set-sec" aria-labelledby="set-storage">
+        <h3 id="set-storage">Storage on this device</h3>
+        <p id="set-storage-status">—</p>
+        <p class="dlg-note">Audio, presets and sessions stay in this browser. Nothing is uploaded.</p>
+        <button type="button" class="danger-btn" id="clear-data-btn">Clear all local data</button>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dlg dlg-small" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+    <form method="dialog" class="dlg-inner">
+      <h2 id="confirm-title" data-title>Delete?</h2>
+      <p id="confirm-msg" data-message></p>
+      <div class="dlg-row end">
+        <button type="submit" value="cancel" class="tb-btn" data-cancel>Cancel</button>
+        <button type="submit" value="ok" class="danger-btn" data-ok>Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="diag-dialog" class="dlg" aria-labelledby="diag-title">
+    <div class="dlg-inner">
+      <header class="dlg-head">
+        <h2 id="diag-title">Diagnostics</h2>
+        <button type="button" class="tb-btn round" data-close aria-label="Close diagnostics">×</button>
+      </header>
+      <section class="set-sec" aria-labelledby="diag-vitals">
+        <h3 id="diag-vitals">Vitals (this session)</h3>
+        <dl class="vitals" id="vitals-list"></dl>
+        <div class="dlg-row">
+          <button type="button" class="tb-btn" id="fps-record-btn">Record 60 s frame log (CSV)</button>
+          <span id="fps-record-status" class="dlg-note" role="status"></span>
+        </div>
+      </section>
+      <section class="set-sec" aria-labelledby="diag-errors">
+        <h3 id="diag-errors">Error log (last 200)</h3>
+        <ol class="errlog" id="error-log"></ol>
+        <button type="button" class="tb-btn" id="clear-log-btn">Clear log</button>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

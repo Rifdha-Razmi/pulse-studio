@@ -1,0 +1,14 @@
+/* Utilities win over components (layer order), so [hidden] always hides. */
+[hidden] { display: none; }
+
+.visually-hidden {
+  position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; inset-inline-start: var(--space-4); inset-block-start: -100px; z-index: 10;
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-m);
+  background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; text-decoration: none;
+  &:focus { inset-block-start: var(--space-3); }
+}

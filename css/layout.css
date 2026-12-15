@@ -1,0 +1,61 @@
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.topbar {
+  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
+  padding: var(--space-3) var(--space-5);
+  border-block-end: 1px solid var(--color-border);
+  background: color-mix(in oklch, var(--color-bg-base) 80%, transparent);
+}
+
+.app {
+  display: grid; gap: var(--space-5); align-items: start;
+  padding: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mixer {
+  display: grid; gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr) 196px minmax(0, 1fr);
+  grid-template-areas:
+    "a mix b"
+    "vis vis vis";
+  outline: none;
+}
+.deck-a { grid-area: a; }
+.deck-b { grid-area: b; }
+.mixer-slot { grid-area: mix; }
+.visualiser { grid-area: vis; }
+.deck-slot, .mixer-slot { display: grid; }
+.deck-slot > deck-panel, .mixer-slot > mixer-strip { block-size: 100%; }
+
+/* Wide screens: prompt panel becomes a side column. */
+@media (min-width: 1600px) {
+  .app { grid-template-columns: minmax(0, 1fr) 400px; }
+}
+
+/* Tablet (768 px SHOULD work): mixer moves under the decks. */
+@media (max-width: 1000px) {
+  .mixer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "a b" "mix mix" "vis vis";
+  }
+  .topbar { padding-inline: var(--space-4); }
+  .app { padding: var(--space-4); }
+}
+
+@media (max-width: 700px) {
+  .mixer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "b" "mix" "vis"; }
+}
+
+.statusbar {
+  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
+  padding: var(--space-2) var(--space-5);
+  border-block-start: 1px solid var(--color-border);
+  background: var(--color-bg-sunken);
+  font-size: var(--text-xs);
+  color: var(--color-text-subdued);
+  min-block-size: 40px;
+}

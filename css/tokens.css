@@ -1,0 +1,269 @@
+/* Design tokens (oklch). Components read only these semantic tokens.
+   Base values follow the PRD's Encore-aligned table; extra tokens are derived from them. */
+
+:root {
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+  --radius-pill: 999px;
+
+  color-scheme: dark;
+
+  /* Dark (default) */
+  --color-bg-base: oklch(14% 0.005 150);
+  --color-bg-elevated: oklch(20% 0.006 150);
+  --color-bg-sunken: oklch(11.5% 0.005 150);
+  --color-bg-raised: oklch(25% 0.007 150);
+  --color-bg-hover: oklch(30% 0.008 150);
+  --color-text-base: oklch(97% 0 0);
+  --color-text-subdued: oklch(72% 0.01 150);
+  --color-accent: oklch(72% 0.19 150);
+  --color-accent-hover: oklch(78% 0.19 150);
+  --color-accent-text: oklch(80% 0.17 150);
+  --color-on-accent: oklch(16% 0.02 150);
+  --color-warning: oklch(80% 0.16 80);
+  --color-on-warning: oklch(20% 0.04 80);
+  --color-negative: oklch(65% 0.2 25);
+  --color-negative-text: oklch(76% 0.14 25);
+  --color-deck-a: oklch(72% 0.19 150);
+  --color-deck-b: oklch(72% 0.15 295);
+  --color-deck-a-text: oklch(80% 0.17 150);
+  --color-deck-b-text: oklch(80% 0.12 295);
+  --color-on-deck: oklch(15% 0.02 150);
+  --color-border: oklch(97% 0 0 / 0.09);
+  --color-border-strong: oklch(97% 0 0 / 0.22);
+  --color-knob-track: oklch(52% 0.01 150);
+  --color-knob-cap: oklch(29% 0.008 150);
+  --color-knob-shine: oklch(100% 0 0 / 0.05);
+  --color-fader-thumb: oklch(88% 0.005 150);
+  --color-fader-edge: oklch(60% 0.005 150);
+  --color-focus: oklch(88% 0.17 115);
+  --color-wave-played: oklch(82% 0.02 150);
+  --color-wave-dim: oklch(48% 0.01 150);
+  --color-spectrum-top: oklch(86% 0.14 175);
+  --color-backdrop: oklch(5% 0 0 / 0.62);
+  --color-glow-a: oklch(72% 0.19 150 / 0.10);
+  --color-glow-b: oklch(72% 0.15 295 / 0.09);
+  --shadow-panel: inset 0 1px 0 oklch(100% 0 0 / 0.04), 0 18px 40px -24px oklch(0% 0 0 / 0.7);
+  --shadow-dialog: 0 30px 80px -20px oklch(0% 0 0 / 0.8);
+}
+
+/* Shared token sets, applied by preference or by manual override. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --color-bg-base: oklch(98% 0.003 150);
+    --color-bg-elevated: oklch(94% 0.004 150);
+    --color-bg-sunken: oklch(90% 0.005 150);
+    --color-bg-raised: oklch(98.5% 0.003 150);
+    --color-bg-hover: oklch(91% 0.006 150);
+    --color-text-base: oklch(18% 0.01 150);
+    --color-text-subdued: oklch(42% 0.01 150);
+    --color-accent: oklch(52% 0.16 150);
+    --color-accent-hover: oklch(46% 0.15 150);
+    --color-accent-text: oklch(44% 0.14 150);
+    --color-on-accent: oklch(100% 0 0);
+    --color-warning: oklch(55% 0.15 70);
+    --color-on-warning: oklch(100% 0 0);
+    --color-negative: oklch(52% 0.2 25);
+    --color-negative-text: oklch(47% 0.19 25);
+    --color-deck-a: oklch(52% 0.16 150);
+    --color-deck-b: oklch(50% 0.18 295);
+    --color-deck-a-text: oklch(44% 0.14 150);
+    --color-deck-b-text: oklch(45% 0.18 295);
+    --color-on-deck: oklch(100% 0 0);
+    --color-border: oklch(18% 0.01 150 / 0.12);
+    --color-border-strong: oklch(18% 0.01 150 / 0.28);
+    --color-knob-track: oklch(56% 0.01 150);
+    --color-knob-cap: oklch(99% 0.002 150);
+    --color-knob-shine: oklch(100% 0 0 / 0.7);
+    --color-fader-thumb: oklch(100% 0 0);
+    --color-fader-edge: oklch(42% 0.01 150);
+    --color-focus: oklch(46% 0.22 265);
+    --color-wave-played: oklch(32% 0.01 150);
+    --color-wave-dim: oklch(70% 0.01 150);
+    --color-spectrum-top: oklch(62% 0.15 175);
+    --color-backdrop: oklch(20% 0.01 150 / 0.45);
+    --color-glow-a: oklch(52% 0.16 150 / 0.08);
+    --color-glow-b: oklch(50% 0.18 295 / 0.06);
+    --shadow-panel: 0 1px 2px oklch(20% 0.01 150 / 0.08), 0 14px 32px -22px oklch(20% 0.02 150 / 0.35);
+    --shadow-dialog: 0 30px 80px -20px oklch(20% 0.02 150 / 0.45);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg-base: oklch(0% 0 0);
+    --color-bg-elevated: oklch(12% 0 0);
+    --color-bg-sunken: oklch(0% 0 0);
+    --color-bg-raised: oklch(18% 0 0);
+    --color-bg-hover: oklch(28% 0 0);
+    --color-text-base: oklch(100% 0 0);
+    --color-text-subdued: oklch(90% 0 0);
+    --color-accent: oklch(86% 0.2 150);
+    --color-accent-hover: oklch(92% 0.17 150);
+    --color-accent-text: oklch(90% 0.18 150);
+    --color-on-accent: oklch(0% 0 0);
+    --color-warning: oklch(90% 0.17 95);
+    --color-on-warning: oklch(0% 0 0);
+    --color-negative: oklch(72% 0.2 25);
+    --color-negative-text: oklch(82% 0.13 25);
+    --color-deck-a: oklch(86% 0.2 150);
+    --color-deck-b: oklch(82% 0.14 300);
+    --color-deck-a-text: oklch(90% 0.18 150);
+    --color-deck-b-text: oklch(88% 0.11 300);
+    --color-on-deck: oklch(0% 0 0);
+    --color-border: oklch(100% 0 0 / 0.55);
+    --color-border-strong: oklch(100% 0 0);
+    --color-knob-track: oklch(72% 0 0);
+    --color-knob-cap: oklch(20% 0 0);
+    --color-knob-shine: oklch(100% 0 0 / 0);
+    --color-fader-thumb: oklch(100% 0 0);
+    --color-fader-edge: oklch(100% 0 0);
+    --color-focus: oklch(92% 0.19 100);
+    --color-wave-played: oklch(100% 0 0);
+    --color-wave-dim: oklch(70% 0 0);
+    --color-spectrum-top: oklch(95% 0.12 175);
+    --color-backdrop: oklch(0% 0 0 / 0.8);
+    --color-glow-a: transparent;
+    --color-glow-b: transparent;
+    --shadow-panel: none;
+    --shadow-dialog: 0 0 0 2px oklch(100% 0 0);
+  }
+}
+
+/* Manual overrides (persisted in settings). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-base: oklch(14% 0.005 150);
+  --color-bg-elevated: oklch(20% 0.006 150);
+  --color-bg-sunken: oklch(11.5% 0.005 150);
+  --color-bg-raised: oklch(25% 0.007 150);
+  --color-bg-hover: oklch(30% 0.008 150);
+  --color-text-base: oklch(97% 0 0);
+  --color-text-subdued: oklch(72% 0.01 150);
+  --color-accent: oklch(72% 0.19 150);
+  --color-accent-hover: oklch(78% 0.19 150);
+  --color-accent-text: oklch(80% 0.17 150);
+  --color-on-accent: oklch(16% 0.02 150);
+  --color-warning: oklch(80% 0.16 80);
+  --color-on-warning: oklch(20% 0.04 80);
+  --color-negative: oklch(65% 0.2 25);
+  --color-negative-text: oklch(76% 0.14 25);
+  --color-deck-a: oklch(72% 0.19 150);
+  --color-deck-b: oklch(72% 0.15 295);
+  --color-deck-a-text: oklch(80% 0.17 150);
+  --color-deck-b-text: oklch(80% 0.12 295);
+  --color-on-deck: oklch(15% 0.02 150);
+  --color-border: oklch(97% 0 0 / 0.09);
+  --color-border-strong: oklch(97% 0 0 / 0.22);
+  --color-knob-track: oklch(52% 0.01 150);
+  --color-knob-cap: oklch(29% 0.008 150);
+  --color-knob-shine: oklch(100% 0 0 / 0.05);
+  --color-fader-thumb: oklch(88% 0.005 150);
+  --color-fader-edge: oklch(60% 0.005 150);
+  --color-focus: oklch(88% 0.17 115);
+  --color-wave-played: oklch(82% 0.02 150);
+  --color-wave-dim: oklch(48% 0.01 150);
+  --color-spectrum-top: oklch(86% 0.14 175);
+  --color-backdrop: oklch(5% 0 0 / 0.62);
+  --color-glow-a: oklch(72% 0.19 150 / 0.10);
+  --color-glow-b: oklch(72% 0.15 295 / 0.09);
+  --shadow-panel: inset 0 1px 0 oklch(100% 0 0 / 0.04), 0 18px 40px -24px oklch(0% 0 0 / 0.7);
+  --shadow-dialog: 0 30px 80px -20px oklch(0% 0 0 / 0.8);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg-base: oklch(98% 0.003 150);
+  --color-bg-elevated: oklch(94% 0.004 150);
+  --color-bg-sunken: oklch(90% 0.005 150);
+  --color-bg-raised: oklch(98.5% 0.003 150);
+  --color-bg-hover: oklch(91% 0.006 150);
+  --color-text-base: oklch(18% 0.01 150);
+  --color-text-subdued: oklch(42% 0.01 150);
+  --color-accent: oklch(52% 0.16 150);
+  --color-accent-hover: oklch(46% 0.15 150);
+  --color-accent-text: oklch(44% 0.14 150);
+  --color-on-accent: oklch(100% 0 0);
+  --color-warning: oklch(55% 0.15 70);
+  --color-on-warning: oklch(100% 0 0);
+  --color-negative: oklch(52% 0.2 25);
+  --color-negative-text: oklch(47% 0.19 25);
+  --color-deck-a: oklch(52% 0.16 150);
+  --color-deck-b: oklch(50% 0.18 295);
+  --color-deck-a-text: oklch(44% 0.14 150);
+  --color-deck-b-text: oklch(45% 0.18 295);
+  --color-on-deck: oklch(100% 0 0);
+  --color-border: oklch(18% 0.01 150 / 0.12);
+  --color-border-strong: oklch(18% 0.01 150 / 0.28);
+  --color-knob-track: oklch(56% 0.01 150);
+  --color-knob-cap: oklch(99% 0.002 150);
+  --color-knob-shine: oklch(100% 0 0 / 0.7);
+  --color-fader-thumb: oklch(100% 0 0);
+  --color-fader-edge: oklch(42% 0.01 150);
+  --color-focus: oklch(46% 0.22 265);
+  --color-wave-played: oklch(32% 0.01 150);
+  --color-wave-dim: oklch(70% 0.01 150);
+  --color-spectrum-top: oklch(62% 0.15 175);
+  --color-backdrop: oklch(20% 0.01 150 / 0.45);
+  --color-glow-a: oklch(52% 0.16 150 / 0.08);
+  --color-glow-b: oklch(50% 0.18 295 / 0.06);
+  --shadow-panel: 0 1px 2px oklch(20% 0.01 150 / 0.08), 0 14px 32px -22px oklch(20% 0.02 150 / 0.35);
+  --shadow-dialog: 0 30px 80px -20px oklch(20% 0.02 150 / 0.45);
+}
+:root[data-theme="contrast"] {
+  color-scheme: dark;
+  --color-bg-base: oklch(0% 0 0);
+  --color-bg-elevated: oklch(12% 0 0);
+  --color-bg-sunken: oklch(0% 0 0);
+  --color-bg-raised: oklch(18% 0 0);
+  --color-bg-hover: oklch(28% 0 0);
+  --color-text-base: oklch(100% 0 0);
+  --color-text-subdued: oklch(90% 0 0);
+  --color-accent: oklch(86% 0.2 150);
+  --color-accent-hover: oklch(92% 0.17 150);
+  --color-accent-text: oklch(90% 0.18 150);
+  --color-on-accent: oklch(0% 0 0);
+  --color-warning: oklch(90% 0.17 95);
+  --color-on-warning: oklch(0% 0 0);
+  --color-negative: oklch(72% 0.2 25);
+  --color-negative-text: oklch(82% 0.13 25);
+  --color-deck-a: oklch(86% 0.2 150);
+  --color-deck-b: oklch(82% 0.14 300);
+  --color-deck-a-text: oklch(90% 0.18 150);
+  --color-deck-b-text: oklch(88% 0.11 300);
+  --color-on-deck: oklch(0% 0 0);
+  --color-border: oklch(100% 0 0 / 0.55);
+  --color-border-strong: oklch(100% 0 0);
+  --color-knob-track: oklch(72% 0 0);
+  --color-knob-cap: oklch(20% 0 0);
+  --color-knob-shine: oklch(100% 0 0 / 0);
+  --color-fader-thumb: oklch(100% 0 0);
+  --color-fader-edge: oklch(100% 0 0);
+  --color-focus: oklch(92% 0.19 100);
+  --color-wave-played: oklch(100% 0 0);
+  --color-wave-dim: oklch(70% 0 0);
+  --color-spectrum-top: oklch(95% 0.12 175);
+  --color-backdrop: oklch(0% 0 0 / 0.8);
+  --color-glow-a: transparent;
+  --color-glow-b: transparent;
+  --shadow-panel: none;
+  --shadow-dialog: 0 0 0 2px oklch(100% 0 0);
+}
