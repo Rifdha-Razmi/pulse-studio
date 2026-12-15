@@ -1,0 +1,340 @@
+TAP version 13
+# Subtest: detects 90 BPM within ±2
+ok 1 - detects 90 BPM within ±2
+  ---
+  duration_ms: 76.162525
+  type: 'test'
+  ...
+# Subtest: detects 100 BPM within ±2
+ok 2 - detects 100 BPM within ±2
+  ---
+  duration_ms: 49.427077
+  type: 'test'
+  ...
+# Subtest: detects 120 BPM within ±2
+ok 3 - detects 120 BPM within ±2
+  ---
+  duration_ms: 38.10855
+  type: 'test'
+  ...
+# Subtest: detects 124 BPM within ±2
+ok 4 - detects 124 BPM within ±2
+  ---
+  duration_ms: 37.666308
+  type: 'test'
+  ...
+# Subtest: detects 128 BPM within ±2
+ok 5 - detects 128 BPM within ±2
+  ---
+  duration_ms: 37.00929
+  type: 'test'
+  ...
+# Subtest: detects 140 BPM within ±2
+ok 6 - detects 140 BPM within ±2
+  ---
+  duration_ms: 38.373303
+  type: 'test'
+  ...
+# Subtest: silence has no tempo
+ok 7 - silence has no tempo
+  ---
+  duration_ms: 8.674502
+  type: 'test'
+  ...
+# Subtest: 1. Smoothly transition to a lo-fi rainy night EQ at 90 BPM
+ok 8 - 1. Smoothly transition to a lo-fi rainy night EQ at 90 BPM
+  ---
+  duration_ms: 4.82789
+  type: 'test'
+  ...
+# Subtest: 2. Make it warmer
+ok 9 - 2. Make it warmer
+  ---
+  duration_ms: 1.277582
+  type: 'test'
+  ...
+# Subtest: 3. More bass on deck B
+ok 10 - 3. More bass on deck B
+  ---
+  duration_ms: 0.264247
+  type: 'test'
+  ...
+# Subtest: 4. Cut the highs on A
+ok 11 - 4. Cut the highs on A
+  ---
+  duration_ms: 0.197231
+  type: 'test'
+  ...
+# Subtest: 5. Switch to the other track quickly
+ok 12 - 5. Switch to the other track quickly
+  ---
+  duration_ms: 0.165175
+  type: 'test'
+  ...
+# Subtest: 6. Slow it down to 85
+ok 13 - 6. Slow it down to 85
+  ---
+  duration_ms: 0.178595
+  type: 'test'
+  ...
+# Subtest: 7. Match the tempos
+ok 14 - 7. Match the tempos
+  ---
+  duration_ms: 0.192813
+  type: 'test'
+  ...
+# Subtest: 8. Reset the EQ
+ok 15 - 8. Reset the EQ
+  ---
+  duration_ms: 1.057495
+  type: 'test'
+  ...
+# Subtest: 9. Brighter and more energetic
+ok 16 - 9. Brighter and more energetic
+  ---
+  duration_ms: 0.31822
+  type: 'test'
+  ...
+# Subtest: 10. Blend both tracks evenly
+ok 17 - 10. Blend both tracks evenly
+  ---
+  duration_ms: 0.464466
+  type: 'test'
+  ...
+# Subtest: 11. Make it sound like late-night radio
+ok 18 - 11. Make it sound like late-night radio
+  ---
+  duration_ms: 0.172898
+  type: 'test'
+  ...
+# Subtest: 12. Make it better → clarifying chips, no actions
+ok 19 - 12. Make it better → clarifying chips, no actions
+  ---
+  duration_ms: 0.086705
+  type: 'test'
+  ...
+# Subtest: clarify chips each produce a plan
+ok 20 - clarify chips each produce a plan
+  ---
+  duration_ms: 0.103397
+  type: 'test'
+  ...
+# Subtest: tempo is skipped with a note when BPM is unknown
+ok 21 - tempo is skipped with a note when BPM is unknown
+  ---
+  duration_ms: 0.083241
+  type: 'test'
+  ...
+# Subtest: "put on a rainy vibe" does not target deck A by name
+ok 22 - "put on a rainy vibe" does not target deck A by name
+  ---
+  duration_ms: 0.05551
+  type: 'test'
+  ...
+# Subtest: explicit duration in seconds and beats
+ok 23 - explicit duration in seconds and beats
+  ---
+  duration_ms: 0.185627
+  type: 'test'
+  ...
+# Subtest: compress keeps first prev and last value per path
+ok 24 - compress keeps first prev and last value per path
+  ---
+  duration_ms: 0.982326
+  type: 'test'
+  ...
+# Subtest: compress drops no-op patches
+ok 25 - compress drops no-op patches
+  ---
+  duration_ms: 0.132903
+  type: 'test'
+  ...
+# Subtest: invert reverses order and swaps values
+ok 26 - invert reverses order and swaps values
+  ---
+  duration_ms: 0.128532
+  type: 'test'
+  ...
+# Subtest: undo applies inverse patches; redo applies patches
+ok 27 - undo applies inverse patches; redo applies patches
+  ---
+  duration_ms: 1.119987
+  type: 'test'
+  ...
+# Subtest: empty transactions create no entry
+ok 28 - empty transactions create no entry
+  ---
+  duration_ms: 0.217394
+  type: 'test'
+  ...
+# Subtest: summary lists newest first
+ok 29 - summary lists newest first
+  ---
+  duration_ms: 0.50608
+  type: 'test'
+  ...
+# Subtest: dispatch changes state
+ok 30 - dispatch changes state
+  ---
+  duration_ms: 1.804405
+  type: 'test'
+  ...
+# Subtest: direct writes throw
+ok 31 - direct writes throw
+  ---
+  duration_ms: 0.700454
+  type: 'test'
+  ...
+# Subtest: values are clamped to safe ranges
+ok 32 - values are clamped to safe ranges
+  ---
+  duration_ms: 0.603587
+  type: 'test'
+  ...
+# Subtest: subscribers are batched into one microtask notification
+ok 33 - subscribers are batched into one microtask notification
+  ---
+  duration_ms: 0.616449
+  type: 'test'
+  ...
+# Subtest: path subscriptions only fire for related paths
+ok 34 - path subscriptions only fire for related paths
+  ---
+  duration_ms: 0.225902
+  type: 'test'
+  ...
+# Subtest: subscriber receives the new value
+ok 35 - subscriber receives the new value
+  ---
+  duration_ms: 0.194382
+  type: 'test'
+  ...
+# Subtest: unsubscribe stops notifications
+ok 36 - unsubscribe stops notifications
+  ---
+  duration_ms: 0.218066
+  type: 'test'
+  ...
+# Subtest: undo/redo a single change
+ok 37 - undo/redo a single change
+  ---
+  duration_ms: 0.200571
+  type: 'test'
+  ...
+# Subtest: non-undoable actions are not recorded
+ok 38 - non-undoable actions are not recorded
+  ---
+  duration_ms: 0.254884
+  type: 'test'
+  ...
+# Subtest: a drag transaction collapses into one history step
+ok 39 - a drag transaction collapses into one history step
+  ---
+  duration_ms: 0.44191
+  type: 'test'
+  ...
+# Subtest: an AI plan is one undo step
+ok 40 - an AI plan is one undo step
+  ---
+  duration_ms: 1.287314
+  type: 'test'
+  ...
+# Subtest: new action after undo clears the redo stack
+ok 41 - new action after undo clears the redo stack
+  ---
+  duration_ms: 0.174579
+  type: 'test'
+  ...
+# Subtest: history keeps at least 50 and caps at 100 entries
+ok 42 - history keeps at least 50 and caps at 100 entries
+  ---
+  duration_ms: 0.44507
+  type: 'test'
+  ...
+# Subtest: snapshot returns a plain deep copy
+ok 43 - snapshot returns a plain deep copy
+  ---
+  duration_ms: 0.206054
+  type: 'test'
+  ...
+# Subtest: sync tempo matches Deck B to Deck A
+ok 44 - sync tempo matches Deck B to Deck A
+  ---
+  duration_ms: 0.125573
+  type: 'test'
+  ...
+# Subtest: every precached asset exists
+ok 45 - every precached asset exists
+  ---
+  duration_ms: 3.520052
+  type: 'test'
+  ...
+# Subtest: every shipped JS and CSS file is precached (offline P0)
+ok 46 - every shipped JS and CSS file is precached (offline P0)
+  ---
+  duration_ms: 0.917541
+  type: 'test'
+  ...
+# Subtest: package.json has zero runtime dependencies
+ok 47 - package.json has zero runtime dependencies
+  ---
+  duration_ms: 0.834847
+  type: 'test'
+  ...
+# Subtest: index.html has no inline scripts or styles (CSP)
+ok 48 - index.html has no inline scripts or styles (CSP)
+  ---
+  duration_ms: 0.671083
+  type: 'test'
+  ...
+# Subtest: clamps EQ, BPM and duration to safe ranges
+ok 49 - clamps EQ, BPM and duration to safe ranges
+  ---
+  duration_ms: 1.66416
+  type: 'test'
+  ...
+# Subtest: drops unknown action types and bad fields
+ok 50 - drops unknown action types and bad fields
+  ---
+  duration_ms: 0.15139
+  type: 'test'
+  ...
+# Subtest: throws PromptValidationError on wrong shape
+ok 51 - throws PromptValidationError on wrong shape
+  ---
+  duration_ms: 0.325643
+  type: 'test'
+  ...
+# Subtest: later actions on the same target replace earlier ones
+ok 52 - later actions on the same target replace earlier ones
+  ---
+  duration_ms: 0.541561
+  type: 'test'
+  ...
+# Subtest: tempo on a deck without BPM is dropped with a note
+ok 53 - tempo on a deck without BPM is dropped with a note
+  ---
+  duration_ms: 0.144806
+  type: 'test'
+  ...
+# Subtest: keeps clarifying suggestions
+ok 54 - keeps clarifying suggestions
+  ---
+  duration_ms: 0.170897
+  type: 'test'
+  ...
+# Subtest: describes actions in plain language
+ok 55 - describes actions in plain language
+  ---
+  duration_ms: 0.179006
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 594.4468
