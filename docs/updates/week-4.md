@@ -6,14 +6,14 @@
 - Performance work: spectrum canvas at half resolution, layout containment, fewer DOM writes per frame, AI warm-up only when the prompt box is focused.
 - Diagnostics dialog (Ctrl+Shift+D): vitals, FPS, error ring buffer, CSV export.
 - PERF-REPORT.md, A11Y-REPORT.md, README.
-- Tag: v1.0
+- PR #6 `feat(FR-13)`, PR #7–#9 (reports, evidence, screenshots, doc fixes), tag v1.0
 
 ## Exit criteria status
 - [x] All P0 items done — unit 55/55, Playwright 6/6 — evidence: `evidence/w4-unit-tests.txt`, `evidence/w4-e2e-tests.txt`
 - [x] Offline test passes — evidence: `evidence/w4-offline.png`
 - [x] Budgets: INP 64 ms, CLS 0.000, LCP 816 ms, 60 fps — evidence: `evidence/w4-vitals.png`
-- [ ] Lighthouse Performance ≥ 95, Accessibility = 100 — `evidence/w4-lighthouse.html`
-- [ ] Heap snapshot after 10 load/unload cycles — `evidence/w4-heap-compare.png`
+- [x] Lighthouse Performance 99, Accessibility 100 — evidence: `evidence/w4-lighthouse.html`
+- [x] Heap snapshot after 10 load/unload cycles: +3 %, 0 detached nodes — evidence: `evidence/w4-heap-compare.png`
 
 ## Numbers
 INP p75: 64 ms | CLS: 0.000 | FPS avg: 60.0 | JS gz: ≈ 67 KB

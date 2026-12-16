@@ -110,7 +110,11 @@ No network request carries audio, prompts or transcripts. There is no analytics.
 - On-device AI needs Chrome with the Prompt API and a supported device; basic mode handles every prompt otherwise.
 - Voice needs Chrome's on-device speech pack (Settings → Install on-device speech). Firefox has no voice input.
 - Desktop and tablet only (≥ 768 px), as scoped in the PRD.
+- P2 items (FR-20 stem slots, FR-21 WAV export, FR-22 suggestions based on what is loaded) were not built; P0 and P1 are complete.
 
 ## Audio credits
 
-See [docs/AUDIO-CREDITS.md](docs/AUDIO-CREDITS.md).
+- `neon-drive-124bpm.wav` and `rain-keys-90bpm.wav` — synthesised for this project by Rifdha Zainab (own work, free to reuse).
+- `broken-file.mp3` and `empty.wav` — own test files for the error paths.
+
+Details: [docs/AUDIO-CREDITS.md](docs/AUDIO-CREDITS.md).
