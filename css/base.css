@@ -1,0 +1,53 @@
+/* Registered so meters can transition smoothly. */
+@property --level {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+html {
+  background: var(--color-bg-base);
+  color: var(--color-text-base);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.5;
+  scroll-padding-block: var(--space-7);
+}
+
+body {
+  min-block-size: 100dvh;
+  background:
+    radial-gradient(900px 520px at 8% -10%, var(--color-glow-a), transparent 70%),
+    radial-gradient(900px 520px at 92% -10%, var(--color-glow-b), transparent 70%),
+    var(--color-bg-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+kbd {
+  display: inline-block; min-inline-size: 1.8em; padding: 1px 6px;
+  border-radius: var(--radius-s); border: 1px solid var(--color-border-strong);
+  border-block-end-width: 2px; background: var(--color-bg-raised);
+  font: 600 var(--text-xs) / 1.6 var(--font-sans); text-align: center;
+}
+
+svg.icon {
+  inline-size: 18px; block-size: 18px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+::selection { background: color-mix(in oklch, var(--color-accent) 40%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms; animation-iteration-count: 1; transition-duration: 0.01ms; scroll-behavior: auto; }
+}
+
+/* View Transitions for theme switching and the session timeline. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 280ms; }

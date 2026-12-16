@@ -1,0 +1,5 @@
+/* Forced colours (Windows High Contrast): keep controls visible with system colours. */
+@media (forced-colors: active) {
+  .tb-btn, .btn-primary, .danger-btn { border: 1px solid ButtonText !important; }
+  .ai-badge .dot { forced-color-adjust: none; }
+}
